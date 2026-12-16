@@ -1,0 +1,262 @@
+/* ==========================================================
+   PORTFOLIO – Aquamarinblau, Schwarz, Weiß
+   Aufbau: 1 Werte  2 Grundlagen  3 Navigation  4 Auftakt
+           5 Blatt  6 Galerie     7 Szene       8 Kontakt
+           9 Scrollanimationen
+   ========================================================== */
+
+/* 1 Werte: hier anpassen ---------------------------------- */
+:root {
+  --aqua: rgb(19, 19, 185);
+  --schwarz: #000;
+  --weiss: #fff;
+
+  --schrift: "Helvetica Neue", "Neue Helvetica", Helvetica, Arial, sans-serif;
+  --text: clamp(1.0625rem, 0.95rem + 0.4vw, 1.375rem);
+  --titel: clamp(3rem, 9vw, 10rem);
+  --riesig: clamp(3.5rem, 16vw, 19rem);
+
+  --rand: clamp(1.25rem, 4vw, 4.5rem);
+}
+
+/* 2 Grundlagen -------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  background: var(--weiss);
+  color: var(--schwarz);
+  font: 400 var(--text)/1.5 var(--schrift);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* nicht "hidden": das würde position: sticky stören */
+}
+
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; }
+p { max-width: 34em; }
+p + p { margin-top: 1em; }
+
+h1, h2 {
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+h1 { font-size: var(--riesig); }
+h2 { font-size: var(--titel); text-wrap: balance; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { background: var(--aqua); color: var(--schwarz); }
+:focus-visible { outline: 3px solid var(--schwarz); outline-offset: 3px; box-shadow: 0 0 0 3px var(--weiss); }
+
+/* Farbstreifen hinter der Schrift: hält Text auf jedem Bild lesbar */
+.streifen {
+  background: var(--weiss);
+  color: var(--schwarz);
+  padding: 0 0.12em 0.1em;
+  line-height: 1.24; /* Streifen dürfen die Zeile darüber nicht anschneiden */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.streifen--aqua { background: var(--aqua); }
+
+/* 3 Navigation -------------------------------------------- */
+.navigation {
+  position: fixed;
+  z-index: 10;
+  top: var(--rand);
+  right: var(--rand);
+  display: flex;
+  background: var(--weiss);
+  font-size: 1rem;
+}
+.navigation a { padding: 0.5em 0.75em; text-decoration: none; }
+
+/* 4 Auftakt: Bild wächst, Name schneidet hindurch --------- */
+.auftakt { position: relative; height: 200vh; }
+.auftakt__buehne {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  background: var(--weiss);
+}
+.auftakt__bild { width: 100%; height: 100%; object-fit: cover; }
+.auftakt h1 {
+  position: absolute;
+  inset: auto var(--rand) var(--rand);
+}
+.auftakt h1 span { display: block; width: fit-content; padding-bottom: 0.06em; line-height: 1.02; }
+.auftakt h1 span:last-child { margin-left: auto; }
+
+/* 5 Blatt: weiße Fläche, die sich über das Bild schiebt --- */
+.blatt {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: clamp(7rem, 22vh, 14rem) var(--rand);
+  background: var(--weiss);
+}
+/* Liegt das Blatt hinter Auftakt oder Szene, schiebt es sich darüber */
+.auftakt + .blatt, .szene + .blatt { margin-top: -100vh; }
+
+.blatt > h2 { max-width: 11em; }
+.blatt > p { margin: clamp(2rem, 6vh, 4rem) 0 0 auto; width: min(100%, 34em); }
+
+/* Bild und Überschrift versetzt übereinander */
+.versatz { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; }
+.versatz img { grid-area: 1 / 5 / 2 / 13; width: 100%; }
+.versatz h2 { grid-area: 1 / 1 / 2 / 11; z-index: 1; padding-bottom: 12%; }
+.versatz p { grid-area: 2 / 5 / 3 / 13; margin-top: 2.5rem; }
+
+/* 6 Galerie ------------------------------------------------
+   Im HTML die Bildanzahl angeben: style="--bilder: 6"       */
+.galerie {
+  --bilder: 5;
+  --strecke: 60vh; /* Scrollweg pro Bild: größer = langsamer */
+  position: relative;
+  z-index: 2;
+  background: var(--weiss);
+}
+.galerie--schwarz { background: var(--schwarz); color: var(--weiss); }
+
+/* Grundzustand: seitlich wischen */
+.galerie__fenster {
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  overflow: auto clip;
+  container-type: inline-size;
+}
+.galerie__band {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(2rem, 7vw, 8rem);
+  width: max-content;
+  padding-inline: var(--rand);
+}
+.galerie__band > li { flex: none; }
+.galerie__band h2 { max-width: 6em; }
+.galerie img {
+  width: auto;
+  max-width: 80vw;
+  height: auto;
+  max-height: 64vh; /* Werke werden nie beschnitten */
+}
+.galerie figcaption { margin-top: 1rem; font-size: 1rem; }
+.galerie figcaption strong { display: block; }
+
+/* 7 Szene: Text wandert über ein stehendes Bild ----------- */
+.szene { position: relative; z-index: 1; }
+.szene__bild {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+}
+.szene__bild img { width: 100%; height: 100%; object-fit: cover; }
+.szene__text {
+  position: relative;
+  margin-top: -40vh;
+  padding: 0 var(--rand) 150vh; /* 100vh davon verdeckt das nächste Blatt */
+}
+.szene__text p {
+  width: min(100%, 30em);
+  margin: 35vh 0 0 auto;
+  padding: 1.75em;
+  background: var(--aqua);
+}
+
+/* 8 Kontakt ----------------------------------------------- */
+.kontakt {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4rem;
+  min-height: 100vh;
+  padding: clamp(7rem, 22vh, 14rem) var(--rand) var(--rand);
+  background: var(--aqua);
+}
+.kontakt a:hover { background: var(--schwarz); color: var(--weiss); }
+
+@media (max-width: 40rem) {
+  .versatz img { grid-column: 2 / 13; }
+  .versatz h2 { grid-column: 1 / 13; }
+  .versatz p { grid-column: 1 / 13; }
+}
+
+/* 9 Scrollanimationen --------------------------------------
+   Wer im System "Bewegung reduzieren" aktiviert hat,
+   sieht eine ruhige Seite mit wischbaren Galerien.          */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* .ersatz setzt scroll.js in Browsern ohne CSS-Scrollanimation */
+  .ersatz .galerie { height: calc(var(--bilder) * var(--strecke) + 100vh); }
+  .ersatz .galerie__fenster { position: sticky; top: 0; overflow: clip; }
+
+  @supports (animation-timeline: view()) {
+    /* Auftakt */
+    .auftakt { height: 320vh; view-timeline: --auftakt; }
+    .auftakt__bild, .auftakt h1 span {
+      animation: bild-oeffnen linear both;
+      animation-timeline: --auftakt;
+      animation-range: contain 0% contain 55%;
+    }
+    .auftakt h1 span:first-child { animation-name: nach-rechts; }
+    .auftakt h1 span:last-child { animation-name: nach-links; }
+
+    /* Überschrift füllt sich von Aqua zu Schwarz */
+    .fuellen {
+      background: linear-gradient(90deg, var(--schwarz) 50%, var(--aqua) 50%) 100% 0 / 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: fuellen linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 55%;
+    }
+
+    /* Galerie: vertikal scrollen, horizontal bewegen */
+    .galerie {
+      height: calc(var(--bilder) * var(--strecke) + 100vh);
+      view-timeline: --galerie;
+    }
+    .galerie__fenster { position: sticky; top: 0; overflow: clip; }
+    .galerie__band {
+      animation: seitwaerts linear both;
+      animation-timeline: --galerie;
+      animation-range: contain 0% contain 100%;
+    }
+
+    /* Szene: Bild zoomt langsam zurück */
+    .szene { view-timeline: --szene; }
+    .szene__bild img {
+      animation: zurueckzoomen linear both;
+      animation-timeline: --szene;
+    }
+
+    /* Versatz: Bild wird aufgedeckt, Überschrift gleitet darüber */
+    .versatz { view-timeline: --versatz; }
+    .versatz img, .versatz h2 {
+      animation: aufdecken linear both;
+      animation-timeline: --versatz;
+      animation-range: entry 0% cover 40%;
+    }
+    .versatz h2 { animation-name: aufsteigen; }
+  }
+}
+
+@keyframes bild-oeffnen { from { clip-path: inset(16% 24% 30%); } to { clip-path: inset(0); } }
+@keyframes nach-rechts { to { transform: translateX(12vw); } }
+@keyframes nach-links { to { transform: translateX(-12vw); } }
+@keyframes fuellen { to { background-position: 0 0; } }
+@keyframes seitwaerts { to { transform: translateX(calc(-100% + 100cqi)); } }
+@keyframes zurueckzoomen { from { transform: scale(1.3); } to { transform: scale(1); } }
+@keyframes aufdecken { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes aufsteigen { from { transform: translateY(12vh); } to { transform: none; } }
