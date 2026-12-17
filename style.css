@@ -1,28 +1,36 @@
 /* ==========================================================
-   PORTFOLIO – Aquamarinblau, Schwarz, Weiß
-   Aufbau: 1 Werte  2 Grundlagen  3 Navigation  4 Auftakt
-           5 Blatt  6 Galerie     7 Szene       8 Kontakt
-           9 Scrollanimationen
+   FLO BÜCHEL – Schwarz, Weiß, Blau als Akzent
+   1 Werte        2 Grundlagen   3 Navigation  4 Auftakt
+   5 Blatt        6 Bibliothek   7 Szene       8 Projektseite
+   9 Werkseite   10 Kontakt     11 Vollbild
+   12 Hover (nur mit Maus)
    ========================================================== */
 
 /* 1 Werte: hier anpassen ---------------------------------- */
 :root {
-  --aqua: rgb(19, 19, 185);
+  --blau: rgb(19, 19, 185);
   --schwarz: #000;
   --weiss: #fff;
 
   --schrift: "Helvetica Neue", "Neue Helvetica", Helvetica, Arial, sans-serif;
   --text: clamp(1.0625rem, 0.95rem + 0.4vw, 1.375rem);
   --titel: clamp(3rem, 9vw, 10rem);
-  --riesig: clamp(3.5rem, 16vw, 19rem);
 
   --rand: clamp(1.25rem, 4vw, 4.5rem);
+  --leiste: 5rem; /* Höhe der Navigation */
+  --tempo: 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+@media (max-width: 48rem) { :root { --leiste: 4rem; } }
 
 /* 2 Grundlagen -------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--leiste);
+}
+.bewegt { scroll-behavior: smooth; }
 
 body {
   background: var(--weiss);
@@ -32,122 +40,190 @@ body {
   overflow-x: clip; /* nicht "hidden": das würde position: sticky stören */
 }
 
-img { display: block; max-width: 100%; height: auto; }
+img, video { display: block; max-width: 100%; height: auto; }
 ul { list-style: none; }
 p { max-width: 34em; }
 p + p { margin-top: 1em; }
+a { color: inherit; }
 
-h1, h2 {
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-}
-h1 { font-size: var(--riesig); }
+h1, h2 { font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; }
 h2 { font-size: var(--titel); text-wrap: balance; }
 
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-a:hover { background: var(--aqua); color: var(--schwarz); }
-:focus-visible { outline: 3px solid var(--schwarz); outline-offset: 3px; box-shadow: 0 0 0 3px var(--weiss); }
+:focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; box-shadow: 0 0 0 3px var(--weiss); }
 
-/* Farbstreifen hinter der Schrift: hält Text auf jedem Bild lesbar */
+/* Weißer Streifen hinter der Schrift: lesbar auf jedem Bild */
 .streifen {
   background: var(--weiss);
   color: var(--schwarz);
   padding: 0 0.12em 0.1em;
-  line-height: 1.24; /* Streifen dürfen die Zeile darüber nicht anschneiden */
+  line-height: 1.24; /* Platz für Unterlängen wie beim g */
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.streifen--aqua { background: var(--aqua); }
+
+/* Links als Knopf, beim Hover läuft Blau von links hinein */
+.knopf {
+  display: inline-block;
+  padding: 0.6em 0.9em;
+  border: 2px solid;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  background: linear-gradient(var(--blau) 0 0) 0 0 / 0 100% no-repeat;
+  transition: background-size var(--tempo), color var(--tempo), border-color var(--tempo);
+}
+.knopf--voll { background-color: var(--schwarz); color: var(--weiss); border-color: var(--schwarz); }
 
 /* 3 Navigation -------------------------------------------- */
 .navigation {
-  position: fixed;
-  z-index: 10;
-  top: var(--rand);
-  right: var(--rand);
+  position: sticky;
+  z-index: 100;
+  top: 0;
   display: flex;
-  background: var(--weiss);
-  font-size: 1rem;
+  height: var(--leiste);
+  padding-inline: calc(var(--rand) - 0.8em);
+  background: var(--schwarz);
+  color: var(--weiss);
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
-.navigation a { padding: 0.5em 0.75em; text-decoration: none; }
+.navigation a {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.8em;
+  text-decoration: none;
+  white-space: pre;
+  background: linear-gradient(var(--blau) 0 0) 0 100% / 100% 0 no-repeat;
+  transition: background-size var(--tempo);
+}
+.navigation__name { margin-right: auto; }
+.navigation [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
 
-/* 4 Auftakt: Bild wächst, Name schneidet hindurch --------- */
-.auftakt { position: relative; height: 200vh; }
+@media (max-width: 48rem) {
+  .navigation { font-size: min(1.25rem, 5.1vw); padding-inline: calc(var(--rand) - 0.6em); }
+  .navigation a { padding-inline: 0.6em; }
+  .navigation__name span { display: none; }
+}
+
+/* 4 Auftakt ----------------------------------------------- */
+.auftakt { position: relative; height: calc(200vh - 2 * var(--leiste)); height: calc(200lvh - 2 * var(--leiste)); }
+.bewegt .auftakt { height: 380vh; height: 380lvh; } /* größer = langsamer */
 .auftakt__buehne {
   position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+  top: var(--leiste);
+  height: calc(100vh - var(--leiste));
+  height: calc(100lvh - var(--leiste));
   overflow: clip;
   background: var(--weiss);
 }
-.auftakt__bild { width: 100%; height: 100%; object-fit: cover; }
-.auftakt h1 {
-  position: absolute;
-  inset: auto var(--rand) var(--rand);
+.auftakt__fenster, .auftakt__fenster img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.auftakt__fenster img { object-fit: cover; object-position: 53% 32%; transform-origin: 0 0; }
+.auftakt h1 { position: absolute; inset: auto auto var(--rand) var(--rand); font-size: min(18vw, 50vh); white-space: nowrap; }
+.auftakt h1 span { display: inline-block; background: var(--weiss); padding-inline: 0.06em; }
+.bewegt .auftakt__fenster { clip-path: inset(50%); will-change: clip-path; }
+.bewegt .auftakt__fenster img { will-change: transform; }
+.bewegt .auftakt h1 {
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.2em;
+  height: calc(100vh - var(--leiste));
+  height: calc(100svh - var(--leiste));
 }
-.auftakt h1 span { display: block; width: fit-content; padding-bottom: 0.06em; line-height: 1.02; }
-.auftakt h1 span:last-child { margin-left: auto; }
+.bewegt .auftakt h1 span { background: none; padding: 0; will-change: transform; }
 
 /* 5 Blatt: weiße Fläche, die sich über das Bild schiebt --- */
 .blatt {
   position: relative;
   z-index: 2;
   min-height: 100vh;
+  min-height: 100lvh;
   padding: clamp(7rem, 22vh, 14rem) var(--rand);
   background: var(--weiss);
 }
-/* Liegt das Blatt hinter Auftakt oder Szene, schiebt es sich darüber */
-.auftakt + .blatt, .szene + .blatt { margin-top: -100vh; }
-
+.auftakt + .blatt { margin-top: calc(var(--leiste) - 100vh); margin-top: calc(var(--leiste) - 100lvh); }
 .blatt > h2 { max-width: 11em; }
 .blatt > p { margin: clamp(2rem, 6vh, 4rem) 0 0 auto; width: min(100%, 34em); }
 
-/* Bild und Überschrift versetzt übereinander */
-.versatz { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; }
-.versatz img { grid-area: 1 / 5 / 2 / 13; width: 100%; }
-.versatz h2 { grid-area: 1 / 1 / 2 / 11; z-index: 1; padding-bottom: 12%; }
-.versatz p { grid-area: 2 / 5 / 3 / 13; margin-top: 2.5rem; }
-
-/* 6 Galerie ------------------------------------------------
-   Im HTML die Bildanzahl angeben: style="--bilder: 6"       */
-.galerie {
-  --bilder: 5;
-  --strecke: 60vh; /* Scrollweg pro Bild: größer = langsamer */
-  position: relative;
-  z-index: 2;
-  background: var(--weiss);
+.bewegt .fuellen {
+  --p: 0;
+  padding-bottom: 0.2em; /* sonst schneidet background-clip das g ab */
+  background: linear-gradient(90deg, var(--schwarz) 50%, var(--blau) 50%) calc(100% - 100% * var(--p)) 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.galerie--schwarz { background: var(--schwarz); color: var(--weiss); }
 
-/* Grundzustand: seitlich wischen */
-.galerie__fenster {
+/* 6 Bibliothek -------------------------------------------- */
+.bibliothek { position: relative; z-index: 2; background: var(--weiss); }
+.bibliothek__fenster {
   display: flex;
   align-items: center;
-  height: 100vh;
-  height: 100svh;
-  overflow: auto clip;
-  container-type: inline-size;
+  height: calc(100vh - var(--leiste));
+  height: calc(100svh - var(--leiste));
+  overflow: auto clip; /* Grundzustand: seitlich wischen */
 }
-.galerie__band {
+.bewegt .bibliothek__fenster { position: sticky; top: var(--leiste); overflow: clip; touch-action: pan-y; }
+.bibliothek__band {
   display: flex;
   flex: none;
   align-items: center;
-  gap: clamp(2rem, 7vw, 8rem);
+  gap: clamp(1.25rem, 3vw, 3.5rem);
   width: max-content;
   padding-inline: var(--rand);
 }
-.galerie__band > li { flex: none; }
-.galerie__band h2 { max-width: 6em; }
-.galerie img {
-  width: auto;
-  max-width: 80vw;
-  height: auto;
-  max-height: 64vh; /* Werke werden nie beschnitten */
+.bibliothek__band > li { flex: none; }
+.bibliothek__titel { padding-right: 0.5rem; }
+.bibliothek__ende { font-size: 1.5em; }
+
+.karte { display: block; text-decoration: none; }
+.karte__bild {
+  position: relative;
+  display: block;
+  width: min(78vw, 68vh);
+  height: 68vh;
+  height: min(68svh, 120vw);
+  overflow: clip;
+  isolation: isolate;
+  container-type: size;
 }
-.galerie figcaption { margin-top: 1rem; font-size: 1rem; }
-.galerie figcaption strong { display: block; }
+.karte__bild img { width: 100%; height: 100%; object-fit: cover; }
+/* Weiß mit schwarzer Schrift, multipliziert als "screen":
+   Weiß deckt das Bild ab, die Buchstaben lassen es durchscheinen. */
+.karte__maske {
+  position: absolute;
+  inset: -1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: 3cqi;
+  background: #fff;
+  color: #000;
+  mix-blend-mode: screen;
+  font-weight: 700;
+  font-size: min(calc(158cqi / var(--laenge)), 50cqb);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  opacity: 0;
+  transition: opacity var(--tempo);
+}
+.karte__maske span { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.karte__maske span:nth-child(odd) { transform: translateX(-12%); }
+.karte__maske span:nth-child(even) { transform: translateX(12%); }
+.karte__name {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.1em 0.35em;
+  margin-left: -0.35em;
+  font-size: 1.25em;
+  font-weight: 700;
+  background: linear-gradient(var(--blau) 0 0) 0 0 / 0 100% no-repeat;
+  transition: background-size var(--tempo), color var(--tempo);
+}
+.karte.ist-aktiv .karte__maske, .karte:focus-visible .karte__maske { opacity: 1; }
+.karte.ist-aktiv .karte__maske span, .karte:focus-visible .karte__maske span { transform: none; }
 
 /* 7 Szene: Text wandert über ein stehendes Bild ----------- */
 .szene { position: relative; z-index: 1; }
@@ -155,108 +231,186 @@ a:hover { background: var(--aqua); color: var(--schwarz); }
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100lvh;
   overflow: clip;
 }
-.szene__bild img { width: 100%; height: 100%; object-fit: cover; }
+.szene__bild img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zoom, 1)); }
 .szene__text {
   position: relative;
-  margin-top: -40vh;
-  padding: 0 var(--rand) 150vh; /* 100vh davon verdeckt das nächste Blatt */
+  margin-top: -45vh;
+  padding: 0 var(--rand) calc(100vh + 35vh); /* 100vh davon verdeckt der Kontakt */
+  padding-bottom: calc(100lvh + 35vh);
 }
 .szene__text p {
   width: min(100%, 30em);
-  margin: 35vh 0 0 auto;
-  padding: 1.75em;
-  background: var(--aqua);
+  margin: 25vh 0 0 auto;
+  padding: 1.5em;
+  background: var(--weiss);
 }
 
-/* 8 Kontakt ----------------------------------------------- */
+/* 8 Projektseite ------------------------------------------ */
+.raum__kopf { padding: clamp(2rem, 7vh, 5rem) var(--rand) clamp(3rem, 10vh, 7rem); }
+.raum__kopf h1 { font-size: min(19vw, 20rem); margin-left: -0.05em; }
+.raum__liste { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+.projekt { --grund: var(--weiss); padding-block: 5vw 12vw; background: var(--grund); overflow-x: clip; }
+.projekt--dunkel { --grund: var(--schwarz); color: var(--weiss); padding-top: 10vw; }
+.projekt__flaeche { position: relative; container-type: inline-size; height: calc(var(--bh) * 1vw); }
+
+/* Ebenen von hinten nach vorn: klein 1, mittel 2, Schrift 3, groß 4 */
+.stueck {
+  position: absolute;
+  left: calc(var(--bx) * 1cqi);
+  top: calc(var(--by) * 1cqi);
+  width: calc(var(--bw) * 1cqi);
+  box-shadow: 0 0 0 max(4px, 0.4cqi) var(--grund); /* Schnittkante trennt die Ebenen */
+  transition: scale var(--tempo), box-shadow var(--tempo);
+}
+.stueck img, .stueck video { width: 100%; }
+.stueck--klein { z-index: 1; }
+.stueck--mittel { z-index: 2; }
+.stueck--gross { z-index: 4; }
+.projekt__wort {
+  position: absolute;
+  z-index: 3;
+  left: 3.4cqi;
+  top: calc(var(--by) * 1cqi);
+  font-size: calc(var(--bs) * 1cqi);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  pointer-events: none; /* Bilder dahinter bleiben anklickbar */
+}
+.projekt__wort span { display: block; }
+
+.stueck__name {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.4em 0.7em;
+  background: var(--blau);
+  color: var(--weiss);
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0;
+  translate: 0 0.5em;
+  transition: opacity var(--tempo), translate var(--tempo);
+}
+.stueck:focus-visible, .werk__bild:focus-visible { z-index: 5; }
+.stueck:focus-visible .stueck__name, .werk__bild:focus-visible .stueck__name { opacity: 1; translate: none; }
+
+@media (max-width: 48rem) {
+  .projekt { padding-block: 12vw 24vw; }
+  .projekt--dunkel { padding-top: 20vw; }
+  .projekt__flaeche { height: calc(var(--hh) * 1vw); }
+  .stueck { left: calc(var(--hx) * 1cqi); top: calc(var(--hy) * 1cqi); width: calc(var(--hw) * 1cqi); }
+  .projekt__wort { top: calc(var(--hy) * 1cqi); font-size: calc(var(--hs) * 1cqi); }
+}
+
+/* 9 Werkseite --------------------------------------------- */
+.werk {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  grid-template-rows: auto auto auto 1fr auto;
+  column-gap: var(--rand);
+  padding: var(--rand) var(--rand) clamp(5rem, 12vw, 10rem);
+}
+.werk__zurueck { grid-area: 1 / 1; position: sticky; z-index: 6; top: calc(var(--leiste) + 1rem); justify-self: start; }
+.werk__haupt { grid-area: 1 / 2 / 4 / 3; }
+.werk__haupt :is(img, video), .werk__bild :is(img, video) { width: 100%; }
+.werk__titel {
+  grid-area: 2 / 1 / 3 / 3;
+  z-index: 2;
+  max-width: 7em;
+  margin-top: clamp(3rem, 16vh, 10rem);
+  margin-left: -0.12em;
+  font-size: clamp(3rem, 8.5vw, 9rem);
+  pointer-events: none;
+}
+.werk__text { grid-area: 3 / 1 / 5 / 2; position: sticky; top: calc(var(--leiste) + 7rem); align-self: start; padding-top: 2.5rem; }
+.werk__info { font-weight: 700; }
+.werk__galerie { grid-area: 4 / 2; display: grid; gap: clamp(1.25rem, 3vw, 3rem); margin-top: clamp(1.25rem, 3vw, 3rem); }
+.werk__bild { position: relative; display: block; }
+.werk__ende { grid-area: 5 / 1 / 6 / 3; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: clamp(4rem, 8vw, 8rem); }
+
+@media (max-width: 48rem) {
+  .werk { display: block; }
+  .werk__zurueck { width: fit-content; margin-bottom: 1.25rem; }
+  .werk__titel { position: relative; margin-top: 0; font-size: clamp(2.75rem, 14vw, 6rem); }
+  .werk__haupt { margin: -0.9rem calc(-1 * var(--rand)) 0 0; }
+  .werk__text { position: static; }
+  .werk__galerie { margin-top: 3rem; }
+}
+
+/* 10 Kontakt ---------------------------------------------- */
 .kontakt {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 4rem;
   min-height: 100vh;
+  min-height: 60lvh;
   padding: clamp(7rem, 22vh, 14rem) var(--rand) var(--rand);
-  background: var(--aqua);
+  background: var(--schwarz);
+  color: var(--weiss);
 }
-.kontakt a:hover { background: var(--schwarz); color: var(--weiss); }
+main:has(> .szene) + .kontakt { margin-top: -100vh; margin-top: -100lvh; }
+.kontakt--kurz { min-height: 0; padding-top: clamp(4rem, 12vh, 8rem); }
+.projekt--dunkel:last-child { border-bottom: 1px solid var(--weiss); }
+.kontakt .knopf { font-size: clamp(1.125rem, 2.4vw, 2rem); }
 
-@media (max-width: 40rem) {
-  .versatz img { grid-column: 2 / 13; }
-  .versatz h2 { grid-column: 1 / 13; }
-  .versatz p { grid-column: 1 / 13; }
+/* 11 Vollbild: Werke ohne eigenen Text -------------------- */
+.vollbild {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  background: var(--schwarz);
 }
-
-/* 9 Scrollanimationen --------------------------------------
-   Wer im System "Bewegung reduzieren" aktiviert hat,
-   sieht eine ruhige Seite mit wischbaren Galerien.          */
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-
-  /* .ersatz setzt scroll.js in Browsern ohne CSS-Scrollanimation */
-  .ersatz .galerie { height: calc(var(--bilder) * var(--strecke) + 100vh); }
-  .ersatz .galerie__fenster { position: sticky; top: 0; overflow: clip; }
-
-  @supports (animation-timeline: view()) {
-    /* Auftakt */
-    .auftakt { height: 320vh; view-timeline: --auftakt; }
-    .auftakt__bild, .auftakt h1 span {
-      animation: bild-oeffnen linear both;
-      animation-timeline: --auftakt;
-      animation-range: contain 0% contain 55%;
-    }
-    .auftakt h1 span:first-child { animation-name: nach-rechts; }
-    .auftakt h1 span:last-child { animation-name: nach-links; }
-
-    /* Überschrift füllt sich von Aqua zu Schwarz */
-    .fuellen {
-      background: linear-gradient(90deg, var(--schwarz) 50%, var(--aqua) 50%) 100% 0 / 200% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: fuellen linear both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 55%;
-    }
-
-    /* Galerie: vertikal scrollen, horizontal bewegen */
-    .galerie {
-      height: calc(var(--bilder) * var(--strecke) + 100vh);
-      view-timeline: --galerie;
-    }
-    .galerie__fenster { position: sticky; top: 0; overflow: clip; }
-    .galerie__band {
-      animation: seitwaerts linear both;
-      animation-timeline: --galerie;
-      animation-range: contain 0% contain 100%;
-    }
-
-    /* Szene: Bild zoomt langsam zurück */
-    .szene { view-timeline: --szene; }
-    .szene__bild img {
-      animation: zurueckzoomen linear both;
-      animation-timeline: --szene;
-    }
-
-    /* Versatz: Bild wird aufgedeckt, Überschrift gleitet darüber */
-    .versatz { view-timeline: --versatz; }
-    .versatz img, .versatz h2 {
-      animation: aufdecken linear both;
-      animation-timeline: --versatz;
-      animation-range: entry 0% cover 40%;
-    }
-    .versatz h2 { animation-name: aufsteigen; }
-  }
+.vollbild__inhalt, .vollbild__inhalt > * { width: 100%; height: 100%; object-fit: contain; }
+.vollbild__zu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--leiste);
+  height: var(--leiste);
+  border: 0;
+  background: var(--schwarz);
+  cursor: pointer;
+  transition: background-color var(--tempo);
 }
+.vollbild__zu::before, .vollbild__zu::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.5px) 25%;
+  background: var(--weiss);
+  rotate: 45deg;
+}
+.vollbild__zu::after { rotate: -45deg; }
+.vollbild__zu:focus-visible { outline-offset: -6px; outline-color: var(--weiss); box-shadow: none; }
+html:has(.vollbild[open]) { overflow: hidden; }
 
-@keyframes bild-oeffnen { from { clip-path: inset(16% 24% 30%); } to { clip-path: inset(0); } }
-@keyframes nach-rechts { to { transform: translateX(12vw); } }
-@keyframes nach-links { to { transform: translateX(-12vw); } }
-@keyframes fuellen { to { background-position: 0 0; } }
-@keyframes seitwaerts { to { transform: translateX(calc(-100% + 100cqi)); } }
-@keyframes zurueckzoomen { from { transform: scale(1.3); } to { transform: scale(1); } }
-@keyframes aufdecken { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
-@keyframes aufsteigen { from { transform: translateY(12vh); } to { transform: none; } }
+/* 12 Hover: nur mit Maus, immer in Blau ------------------- */
+@media (hover: hover) {
+  .navigation a:hover { background-size: 100% 100%; }
+  .knopf:hover { background-size: 100% 100%; color: var(--weiss); border-color: var(--blau); }
+
+  .vollbild__zu:hover { background: var(--blau); }
+
+  .karte:hover .karte__maske { opacity: 1; }
+  .karte:hover .karte__maske span { transform: none; }
+  .karte:hover .karte__name { background-size: 100% 100%; color: var(--weiss); }
+
+  .stueck:hover { z-index: 5; scale: 1.03; box-shadow: 0 0 0 max(6px, 0.6cqi) var(--blau); }
+  .stueck:hover .stueck__name, .werk__bild:hover .stueck__name { opacity: 1; translate: none; }
+  .werk__bild { transition: box-shadow var(--tempo); }
+  .werk__bild:hover { box-shadow: 0 0 0 max(6px, 0.5vw) var(--blau); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

@@ -3,22 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welcome to my world</title>
+  <title>Flo Büchel</title>
+  <meta name="description" content="Portfolio von Flo Büchel: Siebdruck, Malerei, Collage und Workshops.">
+  <meta name="theme-color" content="#000000">
+  <script>
+    // Bewegung nur, wenn sie im System nicht reduziert ist
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("bewegt");
+  </script>
   <link rel="stylesheet" href="style.css">
+  <script src="daten.js" defer></script>
+  <script src="projekte.js" defer></script>
   <script src="scroll.js" defer></script>
 </head>
 <body>
   <nav class="navigation" aria-label="Hauptnavigation">
-    <a href="#werke">Werke</a>
-    <a href="#ueber">Über</a>
-    <a href="#kontakt">Kontakt</a>
+    <a class="navigation__name" href="index.html" aria-label="Flo Büchel, Startseite">Flo<span> Büchel</span></a>
+    <a href="projekte.html">Projekte</a>
+    <a href="index.html#ueber">Über</a>
+    <a href="index.html#kontakt">Kontakt</a>
   </nav>
 
   <main>
     <section class="auftakt">
       <div class="auftakt__buehne">
-        <img class="auftakt__bild" src="werke/Foto_Flo.jpeg" width="auto" height="2000px" alt="Die Künstlerin">
-        <h1><span class="streifen">Flo</span> <span class="streifen streifen">Büchel</span></h1>
+        <div class="auftakt__fenster">
+          <img src="werke/Foto_Flo.jpeg" width="2400" height="1521" fetchpriority="high" alt="Porträt von Flo Büchel vor einem abstrakten Gemälde">
+        </div>
+        <h1><span>Flo</span> <span>Büchel</span></h1>
       </div>
     </section>
 
@@ -27,195 +38,46 @@
       <p>Meine Arbeiten vertreten einen klaren Standpunkt: Kunst von Menschen für Menschen. Mir ist es
         wichtig, dass Nachhaltigkeit, Solidarität und Freude im Zentrum stehen. Ich möchte mit meinen Arbeiten
         etwas zur Gesellschaft beitragen und Menschen helfen, sich ihre Selbstbestimmung zurückzuerobern, die
-        uns von einer immer weiter rechts rückenderen Politik genommen wird.
+        uns von einer immer weiter nach rechts rückenden Politik genommen wird.
       </p>
     </section>
 
-    <section class="galerie" id="werke" style="--bilder: 7" aria-label="Siebdruck">
-      <div class="galerie__fenster" tabindex="0">
-        <ul class="galerie__band">
-          <li><h2>Siebdruck</h2></li>
-        <li>
-          <figure>
-            <img src="werke/Siebdruck_1.jpg" width="800" height="1000" alt="Platzhalter: Beschreibung des Werks">
-            <figcaption><strong>Titel des Werks</strong>Jahr, Technik, Maße</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Siebdruck_2.jpg" width="800" height="1000" alt="Platzhalter: Beschreibung des Werks">
-            <figcaption><strong>Titel des Werks</strong>Jahr, Technik, Maße</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Siebdruck_3.jpg" width="1200" height="800" alt="Platzhalter: Beschreibung des Werks">
-            <figcaption><strong>Titel des Werks</strong>Jahr, Technik, Maße</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Siebdruck_5.jpg" width="1200" height="800" alt="Platzhalter: Beschreibung des Werks">
-            <figcaption><strong>Titel des Werks</strong>Jahr, Technik, Maße</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Siebdruck_7.jpg" width="1200" height="800" alt="Platzhalter: Beschreibung des Werks">
-            <figcaption><strong>Titel des Werks</strong>Jahr, Technik, Maße</figcaption>
-          </figure>
-        </li>
+    <!-- Die Karten kommen aus daten.js -->
+    <section class="bibliothek" id="projekte" aria-label="Projekte">
+      <div class="bibliothek__fenster">
+        <ul class="bibliothek__band">
+          <!-- <li class="bibliothek__titel"><h2>Projekte</h2></li> -->
+          <li class="bibliothek__ende"><a class="knopf" href="projekte.html">Alle Projekte <span aria-hidden="true">→</span></a></li>
         </ul>
       </div>
     </section>
 
-
-    <section class="galerie" id="werke" style="--bilder: 3" aria-label="Siebdruck">
-      <div class="galerie__fenster" tabindex="0">
-        <ul class="galerie__band">
-          <li><h2>Malerei</h2></li>
-        <li>
-          <figure>
-            <img src="werke/Malerei_1.jpg" width="1200" height="800" alt="Platzhalter: Beschreibung des Werks">
-            <figcaption>2026, Acryl auf Leinwand</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Malerei_2.jpg" width="1200" height="800" alt="Platzhalter: Beschreibung des Werks">
-            <figcaption>2026, Acryl auf Leinwand</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Malerei_3.jpg" width="1200" height="800" alt="Platzhalter: Beschreibung des Werks">
-            <figcaption>2026, Acryl auf Leinwand</figcaption>
-          </figure>
-        </li>
-
-        </ul>
-      </div>
-    </section>
-
-
-    <section class="galerie" id="werke" style="--bilder: 5" aria-label="Siebdruck">
-      <div class="galerie__fenster" tabindex="0">
-        <ul class="galerie__band">
-          <li><h2>Collagen</h2></li>
-        <li>
-          <figure>
-            <img src="werke/collage_1.jpg" width="1200" height="800" alt="Platzhalter: Beschreibung des Werks">
-            <figcaption>2026, Collage auf Papier, 210 x 295 mm</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/collage_2.jpg" width="1200" height="800" alt="Platzhalter: Beschreibung des Werks">
-            <figcaption>2026, Collage auf Papier, 210 x 295 mm</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/collage_3.jpg" width="1200" height="800" alt="Platzhalter: Beschreibung des Werks">
-            <figcaption>2026, Collage auf Papier, 210 x 295 mm</figcaption>
-          </figure>
-        </li>
-
-        </ul>
-      </div>
-    </section>
-
-    <section class="szene">
-      <div class="szene__bild"><img src="werke/06.svg" width="1600" height="1000" alt="Platzhalter: Beschreibung des Werks"></div>
+    <section class="szene" id="ueber">
+      <div class="szene__bild"><img src="werke/Malerei_3.jpg" width="1340" height="1600" loading="lazy" alt=""></div>
       <div class="szene__text">
-        <h2><span class="streifen">Text liegt über dem Bild</span></h2>
-        <p>Hier ist Platz für Gedanken zu einem einzelnen Werk. Das Bild bleibt stehen, während der Text darüber wandert.</p>
-      </div>
-    </section>
-
-    <section class="blatt" id="ueber">
-      <div class="versatz">
-        <img src="werke/03.svg" width="1200" height="800" alt="Platzhalter: Porträt oder Atelier">
-        <h2><span class="streifen">Über mich und das Atelier</span></h2>
-        <p>Ich studiere Kommunikationsdesign an der HAW Hamburg. mein Schwerpunkt liegt auf Social Design und 3D Modeling.
-        Viel wichtiger als die Technik ist aber die Botschaft; meine Werke nehmen eine kritische Position zur Gesellschaft ein.
-        Das richtige Medium ergibt sich mir anhand der Botschaft, die ich den Menschen vermitteln möchte.</p>
-      </div>
-    </section>
-
-    <section class="galerie galerie--schwarz" style="--bilder: 4" aria-label="Name der zweiten Serie">
-      <div class="galerie__fenster" tabindex="0">
-        <ul class="galerie__band">
-          <li><h2>Workshop Kiezlinse</h2></li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_1.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_2.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_3.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_4.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_5.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_6.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_7.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_8.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_9.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_10.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_11.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="werke/Kiezlinse_12.jpg" width="900" height="1100" alt="Platzhalter: Beschreibung des Werks">
-          </figure>
-        </li>
-       
-        </ul>
+        <h2><span class="streifen">Über mich</span></h2>
+        <p>Flo Büchel studiert Kommunikationsdesign an der HAW Hamburg 
+und ist spezialisiert auf Typografie, 3D-Modeling und Creative Coding.
+Sie setzt sich inhaltlich  mit Machtstrukturen und nachhaltigen Alter-
+nativen auseinander. Neben ihrem Studium absolvierte sie in Kooperation
+mit dem Amt für Kultur Liechtenstein eine artist residency in Berlin im Frühjar 2026.
+In der Grossstadt begab sie sich auf die Suche nach Beispielen analoger Netzwerke; sie 
+engagierte sich bei Veranstaltungen, leitete Workshops in Jugend-
+zentren und erlebte, wie die Menschen in Berlin sich organisieren.
+Aus ihren Beobachtungen und Gesprächen entwickelte sich ein 
+neues Verständnis von Gemeinschaften, in denen sich Menschen 
+vernetzen und ihr Umfeld aktiv mitgestalten. <br>
+<br>
+Dieses neu erlangte Verständnis von Vernetzung, gelebter Solidarität und Emanzipation
+möchte sie mit ihren kreativen Arbeiten weiter voranbringen und mehr Menschen für solche
+Konzepte begeistern.</p>
       </div>
     </section>
   </main>
 
   <footer class="kontakt" id="kontakt">
     <h2>Schreib mir</h2>
-    <p><a href="mailto:florian.buechel1@protonmail.com">florian.buechel1@protonmail.com</a></p>
+    <p><a class="knopf" href="mailto:florian.buechel1@protonmail.com">florian.buechel1@protonmail.com</a></p>
   </footer>
 </body>
 </html>
