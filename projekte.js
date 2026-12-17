@@ -7,6 +7,9 @@
     return e;
   };
 
+  // Text aus daten.js: Eine Leerzeile beginnt einen neuen Absatz, einfache Zeilenumbrüche zählen nicht
+  const absaetze = (text) => (text || "").split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean).map((t) => el("p", {}, t));
+
   // Videos stehen in daten.js unter "videos" und werden jeweils das große Werk der nächsten Dreiergruppe
   const alle = PROJEKTE.flatMap((p) => {
     p.id = p.id.trim().toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-"); // Leerzeichen sind in Links nicht erlaubt
@@ -185,6 +188,7 @@
       }, bild(f.b)));
     });
     sektion.append(flaeche);
+    if (p.text?.trim()) sektion.append(el("div", { class: "projekt__text" }, ...absaetze(p.text)));
     return sektion;
   }
 
@@ -229,7 +233,7 @@
         el("div", { class: "werk__haupt" }, bild(b, { loading: "eager", fetchpriority: "high" })),
         el("div", { class: "werk__text" },
           b.info ? el("p", { class: "werk__info" }, b.info) : null,
-          el("p", {}, b.text || p.text)),
+          ...absaetze(b.text || p.text)),
         el("section", { class: "werk__galerie", "aria-label": `Weitere Bilder: ${p.name}` },
           ...andere.map((x) => werkLink(x, { class: "werk__bild" },
             bild(x), el("span", { class: "stueck__name" }, x.titel)))),

@@ -13,7 +13,7 @@
   --weiss: #fff;
 
   --schrift: "Helvetica Neue", "Neue Helvetica", Helvetica, Arial, sans-serif;
-  --text: clamp(1.0625rem, 0.95rem + 0.4vw, 1.375rem);
+  --text: clamp(1.1875rem, 1.05rem + 0.5vw, 1.625rem);
   --titel: clamp(3rem, 9vw, 10rem);
 
   --rand: clamp(1.25rem, 4vw, 4.5rem);
@@ -107,7 +107,7 @@ h2 { font-size: var(--titel); text-wrap: balance; }
 }
 
 /* 4 Auftakt ----------------------------------------------- */
-.auftakt { position: relative; height: calc(200vh - 2 * var(--leiste)); height: calc(200lvh - 2 * var(--leiste)); }
+.auftakt { position: relative; height: calc(260vh - 2 * var(--leiste)); height: calc(260lvh - 2 * var(--leiste)); }
 .bewegt .auftakt { height: 380vh; height: 380lvh; } /* größer = langsamer */
 .auftakt__buehne {
   position: sticky;
@@ -134,6 +134,18 @@ h2 { font-size: var(--titel); text-wrap: balance; }
 }
 .bewegt .auftakt h1 span { background: none; padding: 0; will-change: transform; }
 
+/* Weißer Kasten, der über das fertige Bild nach oben scrollt. scroll.js stimmt das
+   Zoomen darauf ab: Das Bild ist genau dann voll, wenn der Kasten unten erscheint. */
+.auftakt__titel {
+  position: absolute;
+  left: var(--rand);
+  bottom: calc(100vh - var(--leiste) + 18vh); /* 18vh = Abstand zu den Projekten darunter */
+  bottom: calc(100lvh - var(--leiste) + 18vh);
+  padding: 0.12em 0.25em 0.2em;
+  background: var(--weiss);
+  color: var(--schwarz);
+}
+
 /* 5 Blatt: weiße Fläche, die sich über das Bild schiebt --- */
 .blatt {
   position: relative;
@@ -143,7 +155,8 @@ h2 { font-size: var(--titel); text-wrap: balance; }
   padding: clamp(7rem, 22vh, 14rem) var(--rand);
   background: var(--weiss);
 }
-.auftakt + .blatt { margin-top: calc(var(--leiste) - 100vh); margin-top: calc(var(--leiste) - 100lvh); }
+/* Was auf den Auftakt folgt, schiebt sich über das stehende Bild */
+.auftakt + * { margin-top: calc(var(--leiste) - 100vh); margin-top: calc(var(--leiste) - 100lvh); }
 .blatt > h2 { max-width: 11em; }
 .blatt > p { margin: clamp(2rem, 6vh, 4rem) 0 0 auto; width: min(100%, 34em); }
 
@@ -157,7 +170,7 @@ h2 { font-size: var(--titel); text-wrap: balance; }
 }
 
 /* 6 Bibliothek -------------------------------------------- */
-.bibliothek { position: relative; z-index: 2; background: var(--weiss); }
+.bibliothek { position: relative; z-index: 2; min-height: calc(100vh - var(--leiste)); min-height: calc(100lvh - var(--leiste)); background: var(--weiss); }
 .bibliothek__fenster {
   display: flex;
   align-items: center;
@@ -175,7 +188,6 @@ h2 { font-size: var(--titel); text-wrap: balance; }
   padding-inline: var(--rand);
 }
 .bibliothek__band > li { flex: none; }
-.bibliothek__titel { padding-right: 0.5rem; }
 .bibliothek__ende { font-size: 1.5em; }
 
 .karte { display: block; text-decoration: none; }
@@ -308,6 +320,9 @@ h2 { font-size: var(--titel); text-wrap: balance; }
   .projekt__wort { top: calc(var(--hy) * 1cqi); font-size: calc(var(--hs) * 1cqi); }
 }
 
+/* Projekttext unter den Bildern */
+.projekt__text { margin: 4rem var(--rand) 0; }
+
 /* 9 Werkseite --------------------------------------------- */
 .werk {
   display: grid;
@@ -357,7 +372,9 @@ h2 { font-size: var(--titel); text-wrap: balance; }
   background: var(--schwarz);
   color: var(--weiss);
 }
-main:has(> .szene) + .kontakt { margin-top: -100vh; margin-top: -100lvh; }
+/* Was auf die Szene folgt, schiebt sich über das stehende Bild */
+.szene + .blatt,
+main:has(> .szene:last-child) + .kontakt { margin-top: -100vh; margin-top: -100lvh; }
 .kontakt--kurz { min-height: 0; padding-top: clamp(4rem, 12vh, 8rem); }
 .projekt--dunkel:last-child { border-bottom: 1px solid var(--weiss); }
 .kontakt .knopf { font-size: clamp(1.125rem, 2.4vw, 2rem); }

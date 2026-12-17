@@ -23,7 +23,7 @@ const PROJEKTE = [
     karte: ["custom", "DJ Deck"],   // Buchstabenmaske auf der Startseite
     kartenbild: "werke/djdeck_1.jpg",
     dunkel: true,      // true = schwarzer Hintergrund
-    text: "Hier ist Platz für deinen Text zu DJ Decks: Idee, Technik, Anlass.",
+    text: "",
     bilder: [
       { nr: 2, datei: "werke/djdeck_7.jpg", breite: 2133, hoehe: 1600, alt: "Beschreibung"},
       { nr: 3, datei: "werke/djdeck_3.jpg", breite: 2133, hoehe: 1600, alt: "Beschreibung"},
@@ -45,21 +45,25 @@ const PROJEKTE = [
     karte: ["streaming", "zine"],   // Buchstabenmaske auf der Startseite
     kartenbild: "werke/streaming_1.jpg",
     dunkel: true,      // true = schwarzer Hintergrund
-    text: `Ein Zine, welches über die Folgen von Streaming aufklärt und realistische, souveräne Lösungen anbietet. 
+    text: `Ein Zine, welches über die Folgen von Streaming aufklärt und realistische, souveräne Lösungen anbietet.
+
     Im Designkurs „techno refusal“ im SoSe26 habe ich recherchiert, wie 
     Musik aktuell konsumiert wird und wie sich das Streamingverhalten 
     auf die Hörer:innen, Künstler:innen und Streaminganbieter:innen 
     auswirkt.
+
     In drei Teilen bewerte ich die unterschiedlichen Möglichkeiten und 
     schlage realistische Ansätze vor, mit denen Musikhören wieder zu 
     einem bewussten Erlebnis wird und Musikdateien als wertvolle 
     Besitztümer verstanden werden, die es zu schützen gilt.
+
     Die Zines wurden komplett ohne KI und Adobe gestaltet; genutzt 
     wurden sowohl analoge Techniken als auch open source tools wie 
     paged.js, HTML und digitale Bildbearbeitungsprogramme.
+
     Inspiriert von Strategien des Sneakernets arbeitet diese Lösung mit 
-    low-tech, low-budget und simplen pdf-Dateien, die auf jedem A3-
-    fähigen Drucker ausgedruckt werden können.`,
+    low-tech, low-budget und simplen pdf-Dateien, die auf jedem 
+    A3-fähigen Drucker ausgedruckt werden können.`,
     bilder: [
       { nr: 2, datei: "werke/streaming_7.jpg", breite: 2133, hoehe: 1600, alt: "Beschreibung"},
       { nr: 3, datei: "werke/streaming_3.jpg", breite: 2133, hoehe: 1600, alt: "Beschreibung"},
@@ -83,7 +87,7 @@ const PROJEKTE = [
     karte: ["Sieb", "druck"],   // Buchstabenmaske auf der Startseite
     kartenbild: "werke/Siebdruck_3.jpg",
     dunkel: false,      // true = schwarzer Hintergrund
-    text: "Hier ist Platz für deinen Text zu Siebdruck: Idee, Technik, Anlass.",
+    text: "",
     bilder: [
       { nr: 2, datei: "werke/Siebdruck_2.jpg", breite: 1600, hoehe: 1179, alt: "Siebdruck mit rosa Flasche und Figur auf ockerfarbener Fläche" },
       { nr: 3, datei: "werke/Siebdruck_3.jpg", breite: 1116, hoehe: 1600, alt: "Siebdruck mit Kreisformen in Dunkelblau und Lachsrosa und japanischer Schrift" },
@@ -101,7 +105,7 @@ const PROJEKTE = [
     karte: ["Male", "rei"],   // Buchstabenmaske auf der Startseite
     kartenbild: "werke/Malerei_2.jpg",
     dunkel: false,      // true = schwarzer Hintergrund
-    text: "Hier ist Platz für deinen Text zu Malerei: Idee, Technik, Anlass.",
+    text: "",
     bilder: [
       { nr: 1, datei: "werke/Malerei_1.jpg", breite: 1600, hoehe: 1569, alt: "Abstrakte Malerei mit weißen Schwüngen auf Violett und Gelb" },
       { nr: 3, datei: "werke/Malerei_3.jpg", breite: 1340, hoehe: 1600, alt: "Abstrakte Malerei mit weißem Geflecht auf Blau und Flieder" },
@@ -115,7 +119,7 @@ const PROJEKTE = [
     karte: ["Col", "lagen"],   // Buchstabenmaske auf der Startseite
     kartenbild: "werke/collage_2.jpg",
     dunkel: false,      // true = schwarzer Hintergrund
-    text: "Hier ist Platz für deinen Text zu Collage: Idee, Technik, Anlass.",
+    text: "",
     bilder: [
       { nr: 2, datei: "werke/collage_2.jpg", breite: 1255, hoehe: 1600, alt: "Collage mit Augenpaar, neongelben Streifen und dem Wort Berlin" },
       { nr: 1, datei: "werke/collage_1.jpg", breite: 1277, hoehe: 1600, alt: "Collage mit Mund, Gebäude und den Worten out of global system" },
@@ -125,11 +129,11 @@ const PROJEKTE = [
   {
     id: "Workshop",
     name: "Workshop",
-    titelzeilen: ["Workshop", "Kiezlinse"],   // große Überschrift auf der Projektseite
+    titelzeilen: ["Upcycling", "Workshop"],   // große Überschrift auf der Projektseite
     karte: ["Work", "shop"],   // Buchstabenmaske auf der Startseite
-    kartenbild: "werke/Kiezlinse_23.jpg",
+    kartenbild: "werke/Kiezlinse_7.jpg",
     dunkel: true,      // true = schwarzer Hintergrund
-    text: "Hier ist Platz für deinen Text zu Workshop Kiezlinse: Idee, Technik, Anlass.",
+    text: "",
     bilder: [
       { nr: 7, datei: "werke/Kiezlinse_7.jpg", breite: 1600, hoehe: 1200, alt: "Rosa Kappe und schwarzes Shirt mit Ketten und Nadeln" },
       { nr: 14, datei: "werke/Kiezlinse_14.jpg", breite: 1600, hoehe: 1200, alt: "Hände arbeiten an einem Tisch mit Perlen und Ketten" },
@@ -142,15 +146,11 @@ const PROJEKTE = [
       { nr: 12, datei: "werke/Kiezlinse_12.jpg", breite: 1600, hoehe: 1200, alt: "Hände schneiden Stoff mit einer Schere" },
       { nr: 6, datei: "werke/Kiezlinse_6.jpg", breite: 1600, hoehe: 1200, alt: "Graue Mütze mit Ohren und Nadeln" },
       { nr: 22, datei: "werke/Kiezlinse_22.jpg", breite: 1600, hoehe: 1200, alt: "Nähmaschine zwischen bunten Stoffen und Wolle" },
-      { nr: 2, datei: "werke/Kiezlinse_2.jpg", breite: 1600, hoehe: 1200, alt: "Rosa Kappe auf weißem Strickpullover" },
-      { nr: 11, datei: "werke/Kiezlinse_11.jpg", breite: 1600, hoehe: 1200, alt: "Blick in den Workshopraum während der Arbeit" },
+      { nr: 2, datei: "werke/Kiezlinse_2.jpg", breite: 1600, hoehe: 1200, alt: "Rosa Kappe auf weißem Strickpullover" },      
       { nr: 3, datei: "werke/Kiezlinse_3.jpg", breite: 1600, hoehe: 1200, alt: "Weißer Strickpullover mit bunten Sicherheitsnadeln" },
-      { nr: 15, datei: "werke/Kiezlinse_15.jpg", breite: 1600, hoehe: 1200, alt: "Gemeinschaftsraum mit rotem Sofa" },
       { nr: 19, datei: "werke/Kiezlinse_19.jpg", breite: 1600, hoehe: 1200, alt: "Nahaufnahme einer Nähmaschine" },
       { nr: 8, datei: "werke/Kiezlinse_8.jpg", breite: 1600, hoehe: 1200, alt: "Tisch mit fertigen Kleidungsstücken" },
-      { nr: 18, datei: "werke/Kiezlinse_18.jpg", breite: 1600, hoehe: 1200, alt: "Runder Tisch mit Nähmaschine und Teilnehmenden" },
-      { nr: 20, datei: "werke/Kiezlinse_20.jpg", breite: 1600, hoehe: 1200, alt: "Gruppe am Arbeitstisch" },
-      { nr: 21, datei: "werke/Kiezlinse_21.jpg", breite: 1600, hoehe: 1200, alt: "Zwei Personen arbeiten konzentriert am Tisch" },
+      { nr: 18, datei: "werke/Kiezlinse_18.jpg", breite: 1600, hoehe: 1200, alt: "Runder Tisch mit Nähmaschine und Teilnehmenden" }
     ],
   },
 ];

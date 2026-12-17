@@ -10,7 +10,7 @@
   /* Auftakt: Die Namen gehen auseinander, das Bild füllt die Lücke */
   const auftakt = $(".auftakt");
   if (auftakt) {
-    const buehne = $(".auftakt__buehne"), fenster = $(".auftakt__fenster"), img = fenster.querySelector("img");
+    const titel = $(".auftakt__titel"), buehne = $(".auftakt__buehne"), fenster = $(".auftakt__fenster"), img = fenster.querySelector("img");
     const [vor, nach] = auftakt.querySelectorAll("h1 span");
     const GESICHT = { x: 0.53, y: 0.32 }; // Punkt im Foto, der beim Zoomen in der Mitte bleibt
     let m;
@@ -26,11 +26,13 @@
           weg: auftakt.offsetHeight - 2 * buehne.clientHeight, // letzte Höhe gehört dem weißen Blatt
           oben: auftakt.offsetTop - buehne.offsetTop,
         };
+        // Das Bild ist voll, sobald die Überschrift am unteren Rand erscheint
+        m.zoom = titel ? titel.offsetTop - m.H : m.weg * 0.85;
         m.start = auftakt.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(buehne).top);
       },
       zeichnen() {
         const { W, H } = m;
-        const q = begrenzen((scrollY - m.start) / (m.weg * 0.85));
+        const q = begrenzen((scrollY - m.start) / m.zoom);
         const p = q * q * (3 - 2 * q) * 0.5 + q * 0.5;
         const l = m.naht * (1 - p), r = mischen(m.naht, W, p);
         const h = p ** 1.5;
