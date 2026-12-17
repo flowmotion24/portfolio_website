@@ -38,6 +38,44 @@ const PROJEKTE = [
       { nr: 2, datei: "werke/djdeck_movie_2.mp4", breite: 1920, hoehe: 1080, alt: "Beschreibung" },
     ]
   },
+    {
+    id: "streaming",
+    name: "streaming zine",
+    titelzeilen: ["streaming", "zine"],   // große Überschrift auf der Projektseite
+    karte: ["streaming", "zine"],   // Buchstabenmaske auf der Startseite
+    kartenbild: "werke/streaming_1.jpg",
+    dunkel: true,      // true = schwarzer Hintergrund
+    text: `Ein Zine, welches über die Folgen von Streaming aufklärt und realistische, souveräne Lösungen anbietet. 
+    Im Designkurs „techno refusal“ im SoSe26 habe ich recherchiert, wie 
+    Musik aktuell konsumiert wird und wie sich das Streamingverhalten 
+    auf die Hörer:innen, Künstler:innen und Streaminganbieter:innen 
+    auswirkt.
+    In drei Teilen bewerte ich die unterschiedlichen Möglichkeiten und 
+    schlage realistische Ansätze vor, mit denen Musikhören wieder zu 
+    einem bewussten Erlebnis wird und Musikdateien als wertvolle 
+    Besitztümer verstanden werden, die es zu schützen gilt.
+    Die Zines wurden komplett ohne KI und Adobe gestaltet; genutzt 
+    wurden sowohl analoge Techniken als auch open source tools wie 
+    paged.js, HTML und digitale Bildbearbeitungsprogramme.
+    Inspiriert von Strategien des Sneakernets arbeitet diese Lösung mit 
+    low-tech, low-budget und simplen pdf-Dateien, die auf jedem A3-
+    fähigen Drucker ausgedruckt werden können.`,
+    bilder: [
+      { nr: 2, datei: "werke/streaming_7.jpg", breite: 2133, hoehe: 1600, alt: "Beschreibung"},
+      { nr: 3, datei: "werke/streaming_3.jpg", breite: 2133, hoehe: 1600, alt: "Beschreibung"},
+      { nr: 4, datei: "werke/streaming_4.jpg", breite: 2133, hoehe: 1600, alt: "Beschreibung"},
+      { nr: 5, datei: "werke/streaming_5.jpg", breite: 2133, hoehe: 1600, alt: "Beschreibung"},
+      { nr: 6, datei: "werke/streaming_6.jpg", breite: 2133, hoehe: 1600, alt: "Beschreibung"},
+      { nr: 7, datei: "werke/streaming_2.jpg", breite: 2133, hoehe: 1600, alt: "Beschreibung"},
+      { nr: 8, datei: "werke/streaming_1.jpg", breite: 1200, hoehe: 1600, alt: "Beschreibung"},      
+      { nr: 9, datei: "werke/streaming_8.jpg", breite: 1200, hoehe: 1600, alt: "Beschreibung"},          
+      { nr: 11, datei: "werke/streaming_9.jpg", breite: 1200, hoehe: 1600, alt: "Beschreibung"},          
+    ],
+    videos: [
+      { nr: 1, datei: "werke/streaming_movie_1.mp4", breite: 1920, hoehe: 1080, alt: "Beschreibung"},
+      { nr: 10, datei: "werke/streaming_movie_2.mp4", breite: 1920, hoehe: 1080, alt: "Beschreibung" },
+    ]
+  },
   {
     id: "siebdruck",
     name: "Siebdruck",
@@ -71,10 +109,10 @@ const PROJEKTE = [
     ],
   },
   {
-    id: "collage",
-    name: "Collage",
-    titelzeilen: ["Collage"],   // große Überschrift auf der Projektseite
-    karte: ["Col", "lage"],   // Buchstabenmaske auf der Startseite
+    id: "collagen",
+    name: "Collagen",
+    titelzeilen: ["Collagen"],   // große Überschrift auf der Projektseite
+    karte: ["Col", "lagen"],   // Buchstabenmaske auf der Startseite
     kartenbild: "werke/collage_2.jpg",
     dunkel: false,      // true = schwarzer Hintergrund
     text: "Hier ist Platz für deinen Text zu Collage: Idee, Technik, Anlass.",
