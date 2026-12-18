@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio-Spiel – Flo Büchel</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Alle Arbeiten von Flo Büchel.">
+  <meta name="theme-color" content="#000000">
+  <script>
+    // Bewegung nur, wenn sie im System nicht reduziert ist
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("bewegt");
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="spiel.css">
+  <script src="daten.js" defer></script>
+  <script src="projekte.js" defer></script>
+  <script src="scroll.js" defer></script>
+  <!-- Das Spiel mit dem M5Stick liegt über der Projektseite -->
+  <script src="spiel.js" defer></script>
+</head>
+<body>
+  <nav class="navigation" aria-label="Hauptnavigation">
+    <a class="navigation__name" href="index.html" aria-label="Start, Startseite">Start</a>
+    <a href="projekte.html" aria-current="page">Projekte</a>
+    <a href="index.html#ueber">Über</a>
+    <a href="index.html#kontakt">Kontakt</a>
+  </nav>
+
+  <!-- Die Projekte kommen aus daten.js -->
+  <main class="raum">
+    <header class="raum__kopf">
+      <h1>Projekte</h1>
+      <ul class="raum__liste"></ul>
+    </header>
+    <noscript><p>Für diese Seite wird JavaScript benötigt.</p></noscript>
+  </main>
+
+  <footer class="kontakt kontakt--kurz" id="kontakt">
+    <h2>Schreib mir</h2>
+    <p><a class="knopf" href="mailto:florian.buechel1@protonmail.com">florian.buechel1@protonmail.com</a></p>
+    <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+  </footer>
+</body>
+</html>

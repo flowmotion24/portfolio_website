@@ -1,0 +1,119 @@
+/* ==========================================================
+   PORTFOLIO-SPIEL – liegt über der Projektseite (spiel.html)
+   Farben und Schrift kommen aus style.css, hier nur das Spiel.
+   ========================================================== */
+
+:root {
+  --sp-hand: #ff9a3c;     /* Farbe der Hand / des Griffs */
+  --sp-cut: #3cd6ff;      /* Farbe des Cutters / der Fäden */
+  --sp-erase: #ff6fb5;    /* Farbe des Radierers / des Slops */
+  --sp-gold: #ffd23c;     /* Ultimative Attacke */
+  --sp-ki: #ff3b4e;       /* Lebensbalken der KI */
+}
+
+/* ---------- Hinweis und Status (auch beim Scrollen sichtbar) ---------- */
+.sp-tippen {
+  position: fixed; left: 50%; bottom: 1.5rem; z-index: 300; translate: -50% 0;
+  padding: .5em 1.1em; border-radius: 99px; background: var(--blau); color: var(--weiss);
+  font-size: 1rem; font-weight: 700; pointer-events: none;
+}
+.sp-status {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 300;
+  padding: .3em .9em; border-radius: 99px; background: var(--schwarz); color: var(--weiss);
+  font-size: .8rem; opacity: 0; transition: opacity .4s; pointer-events: none;
+}
+.sp-status.ist-an { opacity: .85; }
+
+/* Testmodus (spiel.html?test): Protokoll der Tasten */
+.sp-log {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 400; display: none;
+  padding: .6em .9em; background: rgba(0,0,0,.85); color: #ccc; border-radius: 6px;
+  font: .75rem/1.5 ui-monospace, Menlo, monospace; white-space: pre; pointer-events: none;
+}
+.sp-test .sp-log { display: block; }
+
+/* ---------- Die Arena über der Seite ---------- */
+.sp-arena {
+  position: fixed; inset: 0; z-index: 200; display: none; overflow: hidden;
+  background: rgba(0,0,0,.82); color: var(--weiss);
+  -webkit-backdrop-filter: blur(6px) saturate(1.6); backdrop-filter: blur(6px) saturate(1.6);
+}
+.sp-kampf { overflow: hidden; }
+.sp-kampf .sp-arena { display: block; }
+.sp-arena.ist-wut { background: radial-gradient(circle at 50% 50%, rgba(0,0,0,.8) 35%, rgba(70,5,15,.92)); }
+
+/* Kopfzeile: Waffe, Lebensbalken, Ultimativ */
+.sp-kopf {
+  position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 1.2rem; align-items: center;
+  padding: 1rem var(--rand); font-size: 1rem; font-weight: 700;
+}
+.sp-waffe { min-width: 9em; }
+.sp-leben { flex: 1; display: flex; align-items: center; gap: .7em; }
+.sp-balken { flex: 1; height: 14px; border-radius: 7px; background: rgba(255,255,255,.15); overflow: hidden; }
+.sp-hp { display: block; height: 100%; width: 100%; background: var(--sp-ki); transition: width .4s; }
+.ist-wut .sp-hp { animation: sp-puls .6s infinite alternate; }
+@keyframes sp-puls { to { background: #ff9aa4; } }
+.sp-ulti { display: flex; gap: 6px; align-items: center; font-weight: 400; color: #aaa; }
+.sp-ulti i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--sp-gold); }
+.sp-ulti i.an { background: var(--sp-gold); }
+.sp-ulti.bereit i { box-shadow: 0 0 10px var(--sp-gold); }
+.sp-ulti.bereit span { color: var(--sp-gold); font-weight: 700; }
+
+/* Das bedrohte Werk */
+.sp-dieb { position: absolute; left: 50%; top: 52%; translate: -50% -50%; display: none; }
+.sp-arena[data-angriff] .sp-dieb { display: block; }
+.sp-werk { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.sp-werk img, .sp-werk video { width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.sp-arena.laedt .sp-werk { box-shadow: 0 0 90px 25px var(--sp-gold); }
+.sp-arena.friert .sp-dieb { filter: grayscale(1) brightness(.6); }
+
+/* Angriff 1: Der Griff -> Hand */
+.sp-hand { position: absolute; left: 78%; top: 50%; font-size: min(22vw, 200px); line-height: 1; display: none; pointer-events: none; }
+.sp-hand img { width: min(30vw, 320px); max-width: none; }
+.sp-arena[data-angriff="griff"] .sp-hand { display: block; }
+
+/* Angriff 2: Scraper-Fäden -> Cutter */
+.sp-faeden { position: absolute; left: 100%; top: 0; width: 70vw; height: 100%; overflow: visible; transform-origin: right center; display: none; }
+.sp-faeden line { stroke: var(--sp-cut); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.sp-arena[data-angriff="faeden"] .sp-faeden { display: block; }
+.sp-faeden.gekappt { opacity: 0; transform: translateY(80px) scaleX(1) !important; transition: all .5s ease-in; }
+
+/* Angriff 3: Slop-Übermalung -> Radierer */
+.sp-slop { position: absolute; inset: 0; opacity: 0; display: none; mix-blend-mode: hard-light;
+  background: linear-gradient(135deg, rgba(255,0,200,.6), rgba(0,255,200,.5), rgba(255,220,0,.55)); }
+.sp-slop::after { content: "✦ generated ✦ generated ✦ generated ✦"; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 700;
+  color: rgba(255,255,255,.7); transform: rotate(-18deg); white-space: nowrap; }
+.sp-arena[data-angriff="slop"] .sp-slop { display: block; }
+
+/* Beute der KI */
+.sp-beute { position: absolute; top: 3.6rem; right: var(--rand); display: flex; gap: 6px; align-items: center; font-size: .8rem; color: #aaa; }
+.sp-beute img, .sp-beute video { width: 52px; height: 39px; object-fit: cover; outline: 2px solid var(--sp-ki); }
+
+.sp-meldung { position: absolute; left: 0; right: 0; bottom: 1.6rem; text-align: center; font-size: 1.4rem; font-weight: 700; padding: 0 var(--rand); }
+
+/* Overlays: Auftritt, Freeze, Sieg */
+.sp-ebene { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; gap: 1rem; }
+.sp-ebene.an { display: flex; }
+.sp-auftritt { background: rgba(0,0,0,.5); }
+.sp-auftritt__zeile { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -.03em; color: var(--sp-ki); min-height: 1.3em; }
+.sp-silhouetten { display: flex; gap: 2.5rem; font-size: 4.5rem; opacity: 0; transition: opacity .6s; filter: grayscale(1) brightness(.6); }
+.sp-silhouetten.an { opacity: .6; }
+
+.sp-freeze { background: rgba(0,0,0,.72); }
+.sp-freeze__tag { font-size: .9rem; letter-spacing: .2em; color: var(--sp-gold); }
+.sp-freeze__name { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -.03em; }
+.sp-freeze__waffe { font-size: 1.6rem; font-weight: 700; }
+.sp-freeze__anleitung { font-size: 1.3rem; max-width: 32em; }
+.sp-freeze__stick { color: var(--sp-gold); animation: sp-wippen 1s infinite alternate; }
+@keyframes sp-wippen { to { transform: translateY(10px); } }
+
+.sp-sieg { background: rgba(0,0,0,.88); overflow-y: auto; justify-content: flex-start; padding-top: 10vh; }
+.sp-sieg h2 { font-size: clamp(2.5rem, 7vw, 5.5rem); color: var(--weiss); }
+.sp-sieg__raster { display: grid; grid-template-columns: repeat(auto-fill, 110px); gap: 8px; width: min(90vw, 900px); justify-content: center; margin: 1rem 0; }
+.sp-sieg__raster img { width: 110px; height: 82px; object-fit: cover; max-width: none; }
+.sp-sieg__knoepfe { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.sp-sieg button { font: inherit; font-size: 1.1rem; font-weight: 700; padding: .5em 1.3em; border-radius: 99px; border: 2px solid var(--weiss); background: none; color: var(--weiss); cursor: pointer; }
+.sp-sieg button.voll { background: var(--weiss); color: var(--schwarz); }
+
+.sp-flug { position: absolute; left: 50%; top: 50%; width: 180px; height: 135px; object-fit: cover; pointer-events: none; max-width: none; }
